@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(1
 .bar a.lnk:hover{color:var(--ink)}
 .allbox{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin:0 0 34px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
 .allbox b{display:block;font-size:20px;margin-bottom:4px}
-.allbox span{color:var(--mute);font-size:15px}
+.allbox>div>span{color:var(--mute);font-size:15px}
 .pn{display:flex;gap:2px;margin-right:6px}
 .pn a{flex:none;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:10px 10px;border-radius:9px;position:relative;transition:color .2s,background .2s}
 .pn a:hover{color:var(--ink)}
@@ -61,13 +61,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .right{position:relative;display:grid;gap:clamp(14px,2.6svh,28px)}
 .viz{position:relative;height:clamp(250px,50svh,540px);perspective:1500px;touch-action:pan-y}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-.shot{position:absolute;inset:0;display:grid;place-items:center;align-items:end;opacity:0;pointer-events:none;
-  transform:translate3d(40px,18px,-80px) rotateY(-14deg) scale(.94);filter:blur(10px);
+.shot{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;
+  transform:translate3d(32px,0,-60px) rotateY(-10deg) scale(.96);filter:blur(8px);
   transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
 .shot.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.shot a{display:block;max-width:100%;max-height:100%;border-radius:14px;line-height:0;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 90px -24px var(--ac),0 0 0 1px rgba(255,255,255,.1);animation:float 7s ease-in-out infinite}
+.shot a{display:block;max-width:100%;max-height:100%;border-radius:14px;line-height:0;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 90px -24px var(--ac),0 0 0 1px rgba(255,255,255,.1);animation:float 8s ease-in-out infinite}
 .shot img{display:block;max-width:100%;max-height:clamp(250px,50svh,540px);width:auto;height:auto;border-radius:14px}
-@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes float{50%{transform:translateY(-4px)}}
 .ref{position:absolute;left:8%;right:8%;bottom:-6px;height:34px;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 45%,transparent),transparent);filter:blur(12px);opacity:.7;pointer-events:none}
 
 .info{display:grid;gap:14px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
@@ -104,14 +104,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .plug:nth-child(even) .pgrid{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
 .plug:nth-child(even) .pvis{order:-1}
 .plug .kick{margin-bottom:14px}
-.plug h2{margin:0 0 10px;font-size:min(72px,calc(100cqi / (var(--n,8) * .76)));line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;color:var(--ac);text-shadow:0 0 70px color-mix(in srgb,var(--ac) 40%,transparent)}
+.plug h2{margin:0 0 10px;font-size:min(72px,calc(100cqi / (13 * .76)));line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;color:var(--ac);text-shadow:0 0 70px color-mix(in srgb,var(--ac) 40%,transparent)}
 .plug .pv{margin:0 0 18px}
 .plug .sub{margin:0 0 18px}
 .plug .meta{margin-bottom:22px}
 .pshot{display:block;border-radius:16px;overflow:hidden;line-height:0;background:#0d0e10;box-shadow:0 50px 90px -34px rgba(0,0,0,.9),0 0 90px -26px var(--ac),0 0 0 1px rgba(255,255,255,.1);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .pshot:hover{transform:translateY(-4px)}
 .pshot img{display:block;width:100%;height:auto}
-.pshot.tall{max-width:340px;margin-inline:auto}
+.pshot.tall{width:fit-content;max-width:100%;margin-inline:auto}
+.pshot.tall img{width:auto;max-width:100%;height:min(520px,70svh)}
 .pvis .fl{margin-top:34px}
 
 /* WHAT'S INSIDE (list style reused by the plugin sections) */
@@ -206,7 +207,7 @@ footer p{margin:0;max-width:60ch}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. The first time takes one extra click.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>All 10 installers, uninstallers and manuals in one ZIP (about 50 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/All-Plugins-macOS.zip">Download all 10 (ZIP)</a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">11</span> installers, uninstallers and manuals in one ZIP (about 55 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/All-Plugins-macOS.zip"><span>Download all <span class="cnt11">11</span> (ZIP)</span></a></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
       <li><b>Double-click it</b><p>macOS says it can't check the file. That's normal for free plugins not sold through Apple. Click Done, not Move to Trash.</p></li>
@@ -315,7 +316,7 @@ footer p{margin:0;max-width:60ch}
       <div class="wrap pgrid">
         <div class="pmain">
           <p class="kick"><i></i>${String(i + 1).padStart(2, '0')} / ${String(plugins.length).padStart(2, '0')} &middot; ${p.kind}</p>
-          <h2 style="--n:${p.name.length}">${p.name}</h2>
+          <h2>${p.name}</h2>
           <p class="pv"><span class="ver" data-repo="${p.repo}">v${p.ver}</span></p>
           <p class="sub">${p.sub}</p>
           <div class="meta">${p.meta.map(m => `<span>${m}</span>`).join('')}<span>macOS arm64</span></div>
@@ -327,6 +328,7 @@ footer p{margin:0;max-width:60ch}
         </div>
       </div>
     </section>`).join('');
+  document.querySelectorAll('.cnt11').forEach(e => e.textContent = plugins.length);
   const navLinks = [...$('pn').children];
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
