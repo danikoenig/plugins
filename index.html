@@ -117,13 +117,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .plug.wide .pgrid{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .plug.wide .pvis{order:0}
 .plug.wide .pmain{max-width:760px}
-.pshot.wide{position:relative;cursor:zoom-in;--zx:50%;--zy:50%}
-.pshot.wide:hover{transform:none}
-.pshot.wide img{transform-origin:var(--zx) var(--zy);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.pshot.wide:hover img{transform:scale(1.9)}
-.pshot.wide::after{content:"Hover to zoom";position:absolute;right:14px;bottom:12px;font:600 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(0,0,0,.55);padding:7px 10px;border-radius:999px;transition:opacity .25s;pointer-events:none}
-.pshot.wide:hover::after{opacity:0}
-@media (hover:none){.pshot.wide::after{display:none}.pshot.wide:hover img{transform:none}}
 @media (min-width:900px){.plug.wide .fl{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}.plug.wide .fl li:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}}
 
 /* WHAT'S INSIDE (list style reused by the plugin sections) */
@@ -218,7 +211,7 @@ footer p{margin:0;max-width:60ch}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. The first time takes one extra click.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">11</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/All-Plugins-macOS.zip"><span>Download all <span class="cnt11">11</span> (ZIP)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">11</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">11</span> (ZIP)</span></a></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
       <li><b>Double-click it</b><p>macOS says it can't check the file. That's normal for free plugins not sold through Apple. Click Done, not Move to Trash.</p></li>
@@ -339,7 +332,6 @@ footer p{margin:0;max-width:60ch}
         </div>
       </div>
     </section>`).join('');
-  document.querySelectorAll('.pshot.wide').forEach(a => a.addEventListener('mousemove', e => { const r = a.getBoundingClientRect(); a.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%'); a.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%'); }));
   document.querySelectorAll('.cnt11').forEach(e => e.textContent = plugins.length);
   const navLinks = [...$('pn').children];
   const spy = new IntersectionObserver(es => es.forEach(e => {

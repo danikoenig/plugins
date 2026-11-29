@@ -17,13 +17,13 @@ jobs:
       - name: Collect the newest installers and manuals
         run: |
           set -e
-          mkdir -p "All Plugins"
+          mkdir -p "Dani Koenig - All Plugins"
           for r in TheOne siren OneShooter QuadShooter DriftStation Grinder Repetitor Knack Gain DubDelay Remember; do
-            gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -p '*-Uninstaller.pkg' -p '*-Manual-*.pdf' -D "All Plugins"
+            gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -p '*-Uninstaller.pkg' -p '*-Manual-*.pdf' -D "Dani Koenig - All Plugins"
           done
-          mkdir -p "All Plugins/Uninstallers"
-          mv "All Plugins"/*-Uninstaller.pkg "All Plugins/Uninstallers/"
-          cat > "All Plugins/READ ME FIRST.txt" <<'TXT'
+          mkdir -p "Dani Koenig - All Plugins/Uninstallers"
+          mv "Dani Koenig - All Plugins"/*-Uninstaller.pkg "Dani Koenig - All Plugins/Uninstallers/"
+          cat > "Dani Koenig - All Plugins/READ ME FIRST.txt" <<'TXT'
           All 11 plugins by Dani Koenig - macOS (Apple Silicon)
 
           1. Double-click an installer (*-Installer.pkg). One per plugin.
@@ -35,14 +35,14 @@ jobs:
           PDF manuals (English and German) are in this folder too.
           To remove a plugin later, use its uninstaller in the folder Uninstallers (same steps as above).
           TXT
-          sed -i 's/^          //' "All Plugins/READ ME FIRST.txt"
-          ls -l "All Plugins"
-          test "$(ls "All Plugins"/*-Installer.pkg | wc -l)" -eq 11
-          test "$(ls "All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 11
-          zip -r All-Plugins-macOS.zip "All Plugins"
+          sed -i 's/^          //' "Dani Koenig - All Plugins/READ ME FIRST.txt"
+          ls -l "Dani Koenig - All Plugins"
+          test "$(ls "Dani Koenig - All Plugins"/*-Installer.pkg | wc -l)" -eq 11
+          test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 11
+          zip -r Dani-Koenig-All-Plugins-macOS.zip "Dani Koenig - All Plugins"
       - name: Publish release asset
         run: |
           gh release view -R "$GITHUB_REPOSITORY" all-plugins >/dev/null 2>&1 || \
             gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 11 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
-          gh release upload -R "$GITHUB_REPOSITORY" all-plugins All-Plugins-macOS.zip --clobber
+          gh release upload -R "$GITHUB_REPOSITORY" all-plugins Dani-Koenig-All-Plugins-macOS.zip --clobber
           gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 11 plugins (ZIP)"
