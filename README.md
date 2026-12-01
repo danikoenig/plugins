@@ -5,6 +5,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Plugin | Type | Repo |
 |---|---|---|
 | The One | Polyphonic synth | [TheOne](https://github.com/danikoenig/TheOne) |
+| Scrape | Sampler with a browser | [Scrape](https://github.com/danikoenig/Scrape) |
 | Siren | Drone synth | [siren](https://github.com/danikoenig/siren) |
 | One Shooter | Sample player | [OneShooter](https://github.com/danikoenig/OneShooter) |
 | Quad Shooter | 4-slot sample player | [QuadShooter](https://github.com/danikoenig/QuadShooter) |

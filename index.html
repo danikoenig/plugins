@@ -31,7 +31,7 @@ header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(1
 .allbox b{display:block;font-size:20px;margin-bottom:4px}
 .allbox>div>span{color:var(--mute);font-size:15px}
 .pn{display:flex;gap:2px;margin-right:6px}
-.pn a{flex:none;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:10px 10px;border-radius:9px;position:relative;transition:color .2s,background .2s}
+.pn a{flex:none;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500;padding:10px 6px;border-radius:9px;position:relative;transition:color .2s,background .2s}
 .pn a:hover{color:var(--ink)}
 .pn a.on{color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 -2px 0 var(--c)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outline-offset:3px;border-radius:6px}
@@ -46,6 +46,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;min-height:calc(max(680px,100svh) - 64px);padding-block:clamp(16px,3svh,40px) clamp(40px,7svh,72px)}
 .kick{display:flex;align-items:center;gap:10px;margin:0 0 clamp(12px,2.4svh,26px);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .kick i{width:36px;height:1px;background:var(--ac)}
+.kick .newtag{margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--ac);color:#111;font-size:11px;letter-spacing:.12em}
 
 .idx{list-style:none;margin:0;padding:0}
 .idx button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:14px;max-width:100%;
@@ -149,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer p{margin:0;max-width:60ch}
 
-@media(max-width:1300px){
+@media(max-width:1560px){
   .bar{flex-wrap:wrap;column-gap:8px}
   .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
   .pn::-webkit-scrollbar{display:none}
@@ -245,6 +246,10 @@ footer p{margin:0;max-width:60ch}
      sub:'16-voice polyphonic synth, inspired by the Moog One. Big wide panel, every control on the surface, no menus.',
      feat:['3 oscillators with wave angle, pulse, hard sync and FM, plus sub oscillator, ring mod and noise','State variable and ladder filter, in series or parallel, 3 envelopes and 4 LFOs with tempo sync','Chords on every key: 18 types or your own, with inversion, voicing and bass note. Unison, glide, hold','16-step sequencer: pitch, octave, slide and accent per step, random variations, mute/skip, random order','3 effect slots: delays, Dub Delay, chorus, flanger, phaser, bit crusher, resonator','43 factory presets: pads, basses, leads, keys, brass, plucks, chords, sequences, FX'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'hO5OkWjQSx0'},
+    {kind:'Sampler with a browser', repo:'Scrape', name:'Scrape', ver:'1.9.1', c:'#ff6b4a', img:'scrape', isNew:true,
+     sub:'A sampler with a browser inside. Open a page, press REC while the sound plays, trim the take and play it from your keyboard, or drag it out as a WAV.',
+     feat:['Record the sound of the built-in browser, or any audio input such as a loopback to sample other apps','Waveform editor with zoom, start and end markers that snap to zero crossings, loop and reverse','Slice mode like Ableton Simpler: transient slices on C1 and up, drag one slice or all as WAV files','Sites menu with YouTube, SoundCloud, Mixcloud, Radio Garden, BBC Sound Effects, Freesound and more','Browser sound needs macOS 14.2 or newer'],
+     meta:['VST3','AU','CLAP','Instrument']},
     {kind:'Drone synth', repo:'siren', file:'Siren', name:'Siren', ver:'1.3.1', c:'#ffab4a', img:'siren',
      sub:'Drone generator. Play one note and 21 oscillators swell in slowly, from seconds to minutes. Inspired by the Eurorack module of the same name.',
      feat:['3 bundles (low, mid, high) with their own filter, fine detune and FM between bundles','Just Intonation chord sets from octaves to minor 9, morphed with one knob','One LFO per bundle, steered with an XY pad: cutoff, resonance, level or pitch','Long reverb, stereo widening with slow drift, limiter with auto gain'],
@@ -319,7 +324,7 @@ footer p{margin:0;max-width:60ch}
     <section class="plug${p.wide ? ' wide' : ''}" id="${slug(p)}" style="--ac:${p.c}">
       <div class="wrap pgrid">
         <div class="pmain">
-          <p class="kick"><i></i>${String(i + 1).padStart(2, '0')} / ${String(plugins.length).padStart(2, '0')} &middot; ${p.kind}</p>
+          <p class="kick"><i></i>${String(i + 1).padStart(2, '0')} / ${String(plugins.length).padStart(2, '0')} &middot; ${p.kind}${p.isNew ? '<b class="newtag">NEW</b>' : ''}</p>
           <h2>${p.name}</h2>
           <p class="pv"><span class="ver" data-repo="${p.repo}">v${p.ver}</span></p>
           <p class="sub">${p.sub}</p>
