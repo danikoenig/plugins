@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plugins by Dani Koenig</title>
-<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, Drift Station, Repetitor, Grinder, Knack, Gain, Dub Delay, Remember.">
+<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Remember.">
 <meta property="og:title" content="Plugins by Dani Koenig">
 <meta property="og:description" content="Free VST3 / AU / CLAP plugins for macOS. A polyphonic synth, sample players, drones, MIDI tools and a clipper.">
 <meta property="og:image" content="img/the-one.jpg">
@@ -234,7 +234,7 @@ footer p{margin:0;max-width:60ch}
 
 <footer><div class="wrap">
   <p>Made by Dani Koenig, DJ and producer from Zuerich. All plugins are free. Source code on <a href="https://github.com/danikoenig">GitHub</a>.</p>
-  <p>The One is inspired by the Moog One, Drift Station by the SOMA Laboratory COSMOS, Siren by the Eurorack drone module of the same name, Repetitor by the Noise Engineering Gamut Repetitor. Independent projects, not affiliated with any of these companies.</p>
+  <p>The One is inspired by the Moog One, Drift Station by the SOMA Laboratory COSMOS, Siren by the Eurorack drone module of the same name, Repetitor by the Noise Engineering Gamut Repetitor, Filterbank by the Sherman Filterbank. Independent projects, not affiliated with any of these companies.</p>
 </div></footer>
 
 <script>
@@ -250,7 +250,7 @@ footer p{margin:0;max-width:60ch}
      sub:'Drone generator. Play one note and 21 oscillators swell in slowly, from seconds to minutes. Inspired by the Eurorack module of the same name.',
      feat:['3 bundles (low, mid, high) with their own filter, fine detune and FM between bundles','Just Intonation chord sets from octaves to minor 9, morphed with one knob','One LFO per bundle, steered with an XY pad: cutoff, resonance, level or pitch','Long reverb, stereo widening with slow drift, limiter with auto gain'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'IF6-E7bdcMA'},
-    {kind:'Sampler with a browser', repo:'Scrape', name:'Scrape', ver:'1.9.1', c:'#ff6b4a', img:'scrape', isNew:true,
+    {kind:'Sampler with a browser', repo:'Scrape', name:'Scrape', ver:'1.9.3', c:'#ff6b4a', img:'scrape',
      sub:'A sampler with a browser inside. Open a page, press REC while the sound plays, trim the take and play it from your keyboard, or drag it out as a WAV.',
      feat:['Record the sound of the built-in browser, or any audio input such as a loopback to sample other apps','Waveform editor with zoom, start and end markers that snap to zero crossings, loop and reverse','Slice mode like Ableton Simpler: transient slices on C1 and up, drag one slice or all as WAV files','Sites menu with YouTube, SoundCloud, Mixcloud, Radio Garden, BBC Sound Effects, Freesound and more','Browser sound needs macOS 14.2 or newer'],
      meta:['VST3','AU','CLAP','Instrument']},
@@ -266,6 +266,10 @@ footer p{margin:0;max-width:60ch}
      sub:'Drifting memory processor. Records what you feed it and keeps recombining it into evolving drones.',
      feat:['2 Delays, 4 Delays, Giant Reverb and Granular, each in 3 sizes','Pitch stays steady, made for soloing over a recorded drone','Transpose -24 to +12, feedback up to 1.25 with soft limiter','Slow left-right sway like the hardware, resizable window'],
      meta:['VST3','AU','CLAP','Standalone','Audio effect'], reel:'9O9eUDGFMPw'},
+    {kind:'Stereo filter with distortion', repo:'Filterbank', name:'Filterbank', ver:'1.1.0', c:'#5ee6a8', img:'filterbank', wide:true, isNew:true,
+     sub:'A wide stereo filter with distortion. The window follows the signal path, from the input on the left to the output on the right. Inspired by the Sherman Filterbank.',
+     feat:['Two filters, each sweeping from lowpass to highpass, with serial / parallel routing and a stereo spread','Drive at the input and four saturation types (soft, tube, fold, hard), with 2x oversampling','No-input mode: built-in noise and feedback make the filters sing and play on their own','LFO with tempo sync, envelope follower and ADSR, steered by the input level','Mod matrix with 6 slots: frequency, resonance, shape, drive, saturation, routing and more','Neutral init: it passes the signal unchanged until you turn a knob. Resizable window'],
+     meta:['VST3','AU','CLAP','Standalone','Audio effect']},
     {kind:'Clipper', repo:'Knack', name:'Knack', ver:'1.1.0', c:'#f0485a', img:'knack', tall:true,
      sub:'Clipper. One big knob pushes your signal into the clip, the curve and the red glow show how hard.',
      feat:['SOFT / HARD slider from round soft clip to hard clip','INPUT with CALIBRATE: loudest peak lands at -6 dBFS','MIX for parallel clipping, latency-compensated','OUTPUT limiter with GR meter, 4x oversampling (HQ)'],

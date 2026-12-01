@@ -18,13 +18,13 @@ jobs:
         run: |
           set -e
           mkdir -p "Dani Koenig - All Plugins"
-          for r in TheOne siren OneShooter QuadShooter DriftStation Grinder Repetitor Knack Gain DubDelay Remember; do
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember; do
             gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -p '*-Uninstaller.pkg' -p '*-Manual-*.pdf' -D "Dani Koenig - All Plugins"
           done
           mkdir -p "Dani Koenig - All Plugins/Uninstallers"
           mv "Dani Koenig - All Plugins"/*-Uninstaller.pkg "Dani Koenig - All Plugins/Uninstallers/"
           cat > "Dani Koenig - All Plugins/READ ME FIRST.txt" <<'TXT'
-          All 11 plugins by Dani Koenig - macOS (Apple Silicon)
+          All 13 plugins by Dani Koenig - macOS (Apple Silicon)
 
           1. Double-click an installer (*-Installer.pkg). One per plugin.
           2. macOS says it can't check the file. Click Done, not Move to Trash.
@@ -37,12 +37,12 @@ jobs:
           TXT
           sed -i 's/^          //' "Dani Koenig - All Plugins/READ ME FIRST.txt"
           ls -l "Dani Koenig - All Plugins"
-          test "$(ls "Dani Koenig - All Plugins"/*-Installer.pkg | wc -l)" -eq 11
-          test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 11
+          test "$(ls "Dani Koenig - All Plugins"/*-Installer.pkg | wc -l)" -eq 13
+          test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 13
           zip -r Dani-Koenig-All-Plugins-macOS.zip "Dani Koenig - All Plugins"
       - name: Publish release asset
         run: |
           gh release view -R "$GITHUB_REPOSITORY" all-plugins >/dev/null 2>&1 || \
-            gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 11 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
+            gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 13 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
           gh release upload -R "$GITHUB_REPOSITORY" all-plugins Dani-Koenig-All-Plugins-macOS.zip --clobber
-          gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 11 plugins (ZIP)"
+          gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 13 plugins (ZIP)"

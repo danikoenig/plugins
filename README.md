@@ -12,6 +12,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Drift Station | Drifting memory processor | [DriftStation](https://github.com/danikoenig/DriftStation) |
 | Grinder | Step sequencer | [Grinder](https://github.com/danikoenig/Grinder) |
 | Repetitor | MIDI generator | [Repetitor](https://github.com/danikoenig/Repetitor) |
+| Filterbank | Stereo filter with distortion | [Filterbank](https://github.com/danikoenig/Filterbank) |
 | Knack | Clipper | [Knack](https://github.com/danikoenig/Knack) |
 | Gain | Gain staging utility | [Gain](https://github.com/danikoenig/Gain) |
 | Dub Delay | Reggae dub delay | [DubDelay](https://github.com/danikoenig/DubDelay) |
