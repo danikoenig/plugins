@@ -15,7 +15,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Filterbank | Stereo filter with distortion | [Filterbank](https://github.com/danikoenig/Filterbank) |
 | Knack | Clipper | [Knack](https://github.com/danikoenig/Knack) |
 | Gain | Gain staging utility | [Gain](https://github.com/danikoenig/Gain) |
-| Dub Delay | Reggae dub delay | [DubDelay](https://github.com/danikoenig/DubDelay) |
+| Dub Delay | Dub delay | [DubDelay](https://github.com/danikoenig/DubDelay) |
 | Remember | Always-on recorder | [Remember](https://github.com/danikoenig/Remember) |
 
 ## Setup (GitHub Pages)
