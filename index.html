@@ -132,6 +132,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .fl li::before{content:"0" counter(f);font-size:13px;font-weight:700;color:var(--ac);padding-top:.5em;font-variant-numeric:tabular-nums}
 
 /* INSTALL */
+.vid{margin:0 0 28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.vid .frame{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 120% at 50% 0%,#232429,#0f1012)}
+.vid button.play{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:inherit}
+.vid button.play i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:2px solid var(--or);color:var(--or);font-style:normal;font-size:26px;padding-left:5px;transition:background .2s,color .2s}
+.vid button.play:hover i,.vid button.play:focus-visible i{background:var(--or);color:#0f1012}
+.vid button.play b{font-size:clamp(16px,1.6vw,20px)}
+.vid button.play span{color:var(--mute);font-size:13px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid p{margin:0;padding:12px 18px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.vid p a{color:var(--mute)}
 .line{padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--line)}
 .lhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .lhead h2{font-size:34px;line-height:1.1;margin:0;font-weight:800;display:flex;align-items:center;gap:12px}
@@ -211,6 +221,12 @@ html{scroll-padding-top:112px}
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. The first time takes one extra click.</p></div>
     <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">11</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">11</span> (ZIP)</span></a></div>
+    <div class="vid">
+      <div class="frame" id="vidframe">
+        <button class="play" type="button" id="vidplay" aria-label="Play video: How to install the plugins on Mac"><i>&#9654;</i><b>Watch: how to install (1:26)</b><span>Loads from YouTube when you click</span></button>
+      </div>
+      <p>English subtitles are in the video. <a href="https://youtu.be/vxQLPcI6c_I" target="_blank" rel="noopener">Open on YouTube</a></p>
+    </div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
       <li><b>Double-click it</b><p>macOS says it can't check the file. That's normal for free plugins not sold through Apple. Click Done, not Move to Trash.</p></li>
@@ -235,6 +251,12 @@ html{scroll-padding-top:112px}
   <p>The One is inspired by the Moog One, Drift Station by the SOMA Laboratory COSMOS, Siren by the Eurorack drone module of the same name, Repetitor by the Noise Engineering Gamut Repetitor, Filterbank by the Sherman Filterbank. Independent projects, not affiliated with any of these companies.</p>
 </div></footer>
 
+<script>
+document.getElementById('vidplay').addEventListener('click',function(){
+  var f=document.getElementById('vidframe');
+  f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/vxQLPcI6c_I?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=en" title="How to install Dani Koenig plugins on Mac" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
+</script>
 <script>
 {
   // Edit here. reel = YouTube Shorts ID (youtube.com/shorts/ID), leave '' to hide the Watch reel button.
