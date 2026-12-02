@@ -48,9 +48,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .kick i{width:36px;height:1px;background:var(--ac)}
 .kick .newtag{margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--ac);color:#111;font-size:11px;letter-spacing:.12em}
 
+.left{container-type:inline-size}
 .idx{list-style:none;margin:0;padding:0}
 .idx button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:14px;max-width:100%;
-  font-weight:900;text-transform:uppercase;letter-spacing:-.025em;font-size:clamp(30px,min(5.4vw,7.1svh),84px);line-height:1.04;
+  font-weight:900;text-transform:uppercase;letter-spacing:-.025em;font-size:clamp(26px,min(7.1svh,(100cqi - 64px) / 7.9),84px);line-height:1.04;
   color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.3);white-space:nowrap;
   transition:transform .45s cubic-bezier(.2,.8,.2,1),color .35s,-webkit-text-stroke-color .35s,text-shadow .5s}
 .idx button small{font:600 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;color:var(--mute);-webkit-text-stroke:0;margin-top:.9em;font-variant-numeric:tabular-nums;transition:color .35s}
@@ -150,14 +151,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer p{margin:0;max-width:60ch}
 
-@media(max-width:1560px){
-  .bar{flex-wrap:wrap;column-gap:8px}
-  .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
-  .pn::-webkit-scrollbar{display:none}
-  .bar{min-height:56px}
-  .stage{margin-top:0;padding-top:0}
-  html{scroll-padding-top:112px}
-}
+/* Plugin-Leiste immer in eigener Zeile unter dem Logo (13 Plugins passen nicht neben Install/GitHub) */
+.bar{flex-wrap:wrap;column-gap:8px;min-height:56px}
+.pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
+.pn::-webkit-scrollbar{display:none}
+.stage{margin-top:0;padding-top:0}
+html{scroll-padding-top:112px}
 @media(max-width:900px){
   .stage{min-height:0}
   .pgrid,.plug:nth-child(even) .pgrid{grid-template-columns:minmax(0,1fr)}
@@ -196,8 +195,7 @@ footer p{margin:0;max-width:60ch}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://www.youtube.com/shorts/bC0IxnP8FH4">8 free plugins in 46 seconds</a>
-        <a class="btn small" href="https://www.youtube.com/watch?v=jK1zh6Ep2GA">All plugins, full presentation</a></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">13</span> (ZIP)</span></a></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -257,11 +255,11 @@ footer p{margin:0;max-width:60ch}
     {kind:'Sample player', repo:'OneShooter', name:'One Shooter', ver:'1.5.5', c:'#ff8a3d', img:'one-shooter',
      sub:'Sample player for one-shots, like a drum sampler. Inspired by Ableton’s Drum Sampler.',
      feat:['Note-value grid on the waveform, synced to your DAW tempo','Pitch and amp envelope, sub oscillator, duck gate','Knack-style clipper with auto gain, output limiter','Library: drop a folder, all one-shots indexed, files stay where they are'],
-     meta:['VST3','AU','CLAP','Instrument'], reel:'hZExpdoyzUo'},
+     meta:['VST3','AU','CLAP','Instrument'], reel:''},
     {kind:'Sample player', repo:'QuadShooter', name:'Quad Shooter', ver:'0.4.4', c:'#4fb8ee', img:'quad-shooter',
      sub:'Sample player with 4 slots. Blend four samples with one dot on the XY pad.',
      feat:['4 slots with edit row: start, level, pan, envelope, pitch, tone, cut','Pitch detection and Key Sync to a lead slot','Delay, reverb and clipper in a chain you can reorder','Shares the library with One Shooter'],
-     meta:['VST3','AU','CLAP','Instrument'], reel:'jHZN9FCeQIA'},
+     meta:['VST3','AU','CLAP','Instrument'], reel:''},
     {kind:'Reverb and multi-effect', repo:'DriftStation', name:'Drift Station', ver:'0.3.5', c:'#4fd1e0', img:'drift-station',
      sub:'Drifting memory processor. Records what you feed it and keeps recombining it into evolving drones.',
      feat:['2 Delays, 4 Delays, Giant Reverb and Granular, each in 3 sizes','Pitch stays steady, made for soloing over a recorded drone','Transpose -24 to +12, feedback up to 1.25 with soft limiter','Slow left-right sway like the hardware, resizable window'],
@@ -273,7 +271,7 @@ footer p{margin:0;max-width:60ch}
     {kind:'Clipper', repo:'Knack', name:'Knack', ver:'1.1.0', c:'#f0485a', img:'knack', tall:true,
      sub:'Clipper. One big knob pushes your signal into the clip, the curve and the red glow show how hard.',
      feat:['SOFT / HARD slider from round soft clip to hard clip','INPUT with CALIBRATE: loudest peak lands at -6 dBFS','MIX for parallel clipping, latency-compensated','OUTPUT limiter with GR meter, 4x oversampling (HQ)'],
-     meta:['VST3','AU','CLAP','Audio effect'], reel:'ai99yjHAB6E'},
+     meta:['VST3','AU','CLAP','Audio effect'], reel:''},
     {kind:'Gain utility', repo:'Gain', name:'Gain', ver:'1.5.4', c:'#9db4d6', img:'gain', tall:true,
      sub:'Gain staging at the start of a channel. One big knob and a meter that shows where you are against your target level.',
      feat:['Gain knob +/-35 dB, two meters with RMS or True Peak (right click), scale relative to your target','CALIBRATE listens for 5 seconds and sets the gain to your target level, for example -18 dBFS','Mono, Low Cut and High Cut, DC offset always removed','Four themes: Init, Light Gray, Dark and Colorblind'],
