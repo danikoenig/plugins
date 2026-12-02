@@ -132,6 +132,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .fl li::before{content:"0" counter(f);font-size:13px;font-weight:700;color:var(--ac);padding-top:.5em;font-variant-numeric:tabular-nums}
 
 /* INSTALL */
+.dlc,.dlt{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.dlc{align-self:center;padding:0 6px}
+.dlt{display:block;margin-top:6px}
 .vid{margin:0 0 28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
 .vid .frame{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 120% at 50% 0%,#232429,#0f1012)}
 .vid button.play{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:inherit}
@@ -205,7 +208,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">13</span> (ZIP)</span></a></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">13</span> (ZIP)</span></a><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -220,7 +223,7 @@ html{scroll-padding-top:112px}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. The first time takes one extra click.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">13</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">13</span> (ZIP)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">13</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">13</span> (ZIP)</span></a></div>
     <div class="vid">
       <div class="frame" id="vidframe">
         <button class="play" type="button" id="vidplay" aria-label="Play video: How to install the plugins on Mac"><i>&#9654;</i><b>Watch: how to install (1:26)</b><span>Loads from YouTube when you click</span></button>
@@ -324,7 +327,7 @@ document.getElementById('vidplay').addEventListener('click',function(){
   const fn = p => p.file || p.repo;
   const slug = p => p.name.toLowerCase().replace(/\s+/g, '-');
   const acts = p => `<div class="acts">
-        <a class="btn main" href="${dl(p, fn(p) + '-Installer.pkg')}">${ico.dl}Download</a>
+        <a class="btn main" href="${dl(p, fn(p) + '-Installer.pkg')}">${ico.dl}Download</a><span class="dlc" data-repo="${p.repo}" hidden></span>
         ${p.reel ? `<a class="btn small" href="https://www.youtube.com/shorts/${p.reel}">${ico.play}Watch reel</a>` : ''}
         ${p.nomanual ? '' : `<a class="btn small" href="${dl(p, fn(p) + '-Manual-EN.pdf')}">Manual EN</a><a class="btn small" href="${dl(p, fn(p) + '-Manual-DE.pdf')}">Manual DE</a>`}
         <a class="btn small" href="${dl(p, fn(p) + '-Uninstaller.pkg')}">Uninstaller</a>
@@ -362,6 +365,17 @@ document.getElementById('vidplay').addEventListener('click',function(){
       </div>
     </section>`).join('');
   document.querySelectorAll('.cnt11').forEach(e => e.textContent = plugins.length);
+
+  // download counters: downloads.json is written daily by .github/workflows/downloads.yml
+  fetch('downloads.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const f = n => Number(n).toLocaleString('en');
+    document.querySelectorAll('.dlc[data-repo]').forEach(el => {
+      const n = d[el.dataset.repo];
+      if (n > 0) { el.textContent = f(n) + ' downloads'; el.hidden = false; }
+    });
+    if (d._total > 0) document.querySelectorAll('.dlt').forEach(el => { el.textContent = f(d._total) + ' downloads in total'; el.hidden = false; });
+  }).catch(() => {});
   const navLinks = [...$('pn').children];
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
