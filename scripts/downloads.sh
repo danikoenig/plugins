@@ -2,7 +2,7 @@
 # Sums the installer download counts of every release per plugin and writes downloads.json.
 # Needs the gh CLI and jq. Run by .github/workflows/downloads.yml once a day.
 set -euo pipefail
-repos="TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember"
+repos="TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge"
 out='{}'
 total=0
 for r in $repos; do

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plugins by Dani Koenig</title>
-<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Remember.">
+<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Remember, Surge.">
 <meta property="og:title" content="Plugins by Dani Koenig">
 <meta property="og:description" content="Free VST3 / AU / CLAP plugins for macOS. A polyphonic synth, sample players, drones, MIDI tools and a clipper.">
 <meta property="og:image" content="img/the-one.jpg">
@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer p{margin:0;max-width:60ch}
 
-/* Plugin-Leiste immer in eigener Zeile unter dem Logo (13 Plugins passen nicht neben Install/GitHub) */
+/* Plugin-Leiste immer in eigener Zeile unter dem Logo (14 Plugins passen nicht neben Install/GitHub) */
 .bar{flex-wrap:wrap;column-gap:8px;min-height:56px}
 .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
 .pn::-webkit-scrollbar{display:none}
@@ -208,7 +208,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">13</span> (ZIP)</span></a><span class="dlt" hidden></span></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">14</span> (ZIP)</span></a><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -223,7 +223,7 @@ html{scroll-padding-top:112px}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. The first time takes one extra click.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">13</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">13</span> (ZIP)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>All <span class="cnt11">14</span> installers, uninstallers and manuals in one ZIP (about 70 MB).</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip"><span>Download all <span class="cnt11">14</span> (ZIP)</span></a></div>
     <div class="vid">
       <div class="frame" id="vidframe">
         <button class="play" type="button" id="vidplay" aria-label="Play video: How to install the plugins on Mac"><i>&#9654;</i><b>Watch: how to install (1:26)</b><span>Loads from YouTube when you click</span></button>
@@ -289,7 +289,7 @@ document.getElementById('vidplay').addEventListener('click',function(){
      sub:'Drifting memory processor. Records what you feed it and keeps recombining it into evolving drones.',
      feat:['2 Delays, 4 Delays, Giant Reverb and Granular, each in 3 sizes','Pitch stays steady, made for soloing over a recorded drone','Tempo fader like an SL-1200: varispeed with tape pitch, 8 %, 16 % or TAPE range, plus Transpose and feedback up to 1.25','Slow left-right sway like the hardware, resizable window'],
      meta:['VST3','AU','CLAP','Standalone','Audio effect'], reel:'9O9eUDGFMPw'},
-    {kind:'Stereo filter with distortion', repo:'Filterbank', name:'Filterbank', ver:'1.1.0', c:'#5ee6a8', img:'filterbank', wide:true, isNew:true,
+    {kind:'Stereo filter with distortion', repo:'Filterbank', name:'Filterbank', ver:'1.1.0', c:'#5ee6a8', img:'filterbank', wide:true,
      sub:'A wide stereo filter with distortion. The window follows the signal path, from the input on the left to the output on the right. Inspired by the Sherman Filterbank.',
      feat:['Two filters, each sweeping from lowpass to highpass, with serial / parallel routing and a stereo spread','Drive at the input and four saturation types (soft, tube, fold, hard), with 2x oversampling','No-input mode: built-in noise and feedback make the filters sing and play on their own','LFO with tempo sync, envelope follower and ADSR, steered by the input level','Mod matrix with 6 slots: frequency, resonance, shape, drive, saturation, routing and more','Neutral init: it passes the signal unchanged until you turn a knob. Resizable window'],
      meta:['VST3','AU','CLAP','Standalone','Audio effect']},
@@ -309,6 +309,10 @@ document.getElementById('vidplay').addEventListener('click',function(){
      sub:'An always-on recorder. It listens to your track all the time, so what you just played is already saved. Select bars and drag the loop into your DAW.',
      feat:['History of 1 to 20 minutes with the bar and beat markers of your DAW, snap to beat or bar','Drag the selection out as a WAV or save it, named with project, BPM, key and take number','Built-in editor with trim, fades, normalize, reverse and fold tail for seamless loops','Auto align puts the first kick on the bar line, even behind plugins with latency'],
      meta:['VST3','AU','CLAP','Utility']},
+    {kind:'Transition sweeps', repo:'Surge', name:'Surge', ver:'1.0.5', c:'#ff6fb5', img:'surge', isNew:true,
+     sub:'A riser and downlifter generator. Shape a noise sweep, listen to it and drag it as a WAV straight into your arrangement.',
+     feat:['RISE and FALL fields: drag two dots to set the filter cutoff at the start and at the end','Length from 1/4 to 8 bars, always in time with your project tempo','White, pink or brown noise, lowpass, bandpass or highpass, resonance and stereo width','COLOR: a DJ style filter, duller to the left, less bass to the right, rendered into the file','Play it from a MIDI key, or drag the 24 bit WAV out. What you hear is what you drag'],
+     meta:['VST3','AU','CLAP','Standalone','Instrument']},
     {kind:'Step sequencer', repo:'Grinder', name:'Grinder', ver:'1.1.2', c:'#f7d154', img:'grinder',
      sub:'The step sequencer from The One as its own plugin. Play a key and 16 steps run from there, in time with your DAW.',
      feat:['16 steps with pitch, octave, slide, accent and on / mute / skip','Slide glides into the next step, like a 303 on a mono synth with glide','Forward, reverse, ping-pong or random order, swing, rate 1/2 to 1/32T','Random variations for pitch, octave and accent while it plays','Grinder Instrument for Ableton Live (MIDI out to other tracks)'],
