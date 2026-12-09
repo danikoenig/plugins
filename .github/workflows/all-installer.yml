@@ -27,7 +27,7 @@ jobs:
       - name: Fingerprint of the current releases (no download, so the download counters stay clean)
         run: |
           set -e
-          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
+          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge Chop; do
             echo "$r $(gh api "repos/danikoenig/$r/releases/latest" --jq '[.tag_name] + [.assets[].id | tostring] | join(" ")')"
           done > inputs.sha256
           test "$(wc -l < inputs.sha256 | tr -d ' ')" -eq 15
@@ -50,7 +50,7 @@ jobs:
         run: |
           set -e
           mkdir -p in
-          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
+          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge Chop; do
             gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -D in
           done
           test "$(ls in/*-Installer.pkg | wc -l | tr -d ' ')" -eq 15

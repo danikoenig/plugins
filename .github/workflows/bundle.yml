@@ -23,7 +23,7 @@ jobs:
         id: check
         run: |
           set -e
-          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge Chop; do
             echo "$r $(gh api "repos/danikoenig/$r/releases/latest" --jq '[.tag_name] + [.assets[].id | tostring] | join(" ")')"
           done > bundle.sha256
           test "$(wc -l < bundle.sha256 | tr -d ' ')" -eq 15
@@ -39,7 +39,7 @@ jobs:
         run: |
           set -e
           mkdir -p "Dani Koenig - All Plugins"
-          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge Chop; do
             gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -p '*-Uninstaller.pkg' -p '*-Manual-*.pdf' -D "Dani Koenig - All Plugins"
           done
           mkdir -p "Dani Koenig - All Plugins/Uninstallers"

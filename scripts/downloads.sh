@@ -7,7 +7,7 @@
 # the one at the last run, the old count is added to "carry" and never lost.
 # downloads.json: { "<Repo>": total, "_zip": total, "_total": all, "_state": { "<Repo>": {carry, last} } }
 set -euo pipefail
-repos="TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop"
+repos="TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge Chop"
 prev='{}'
 [ -f downloads.json ] && prev=$(cat downloads.json)
 cur='{}'
