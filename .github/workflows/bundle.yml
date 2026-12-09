@@ -27,13 +27,11 @@ jobs:
           All 14 plugins by Dani Koenig - macOS (Apple Silicon)
 
           1. Double-click an installer (*-Installer.pkg). One per plugin.
-          2. macOS says it can't check the file. Click Done, not Move to Trash.
-          3. System Settings > Privacy & Security > Open Anyway, enter your Mac password.
-          4. Click Continue and Install. Repeat for the other plugins.
-          5. Restart your DAW and rescan plugins. VST3, AU and CLAP are installed together.
+          2. Click Continue and Install. Repeat for the other plugins.
+          3. Restart your DAW and rescan plugins. VST3, AU and CLAP are installed together.
 
           PDF manuals (English and German) are in this folder too.
-          To remove a plugin later, use its uninstaller in the folder Uninstallers (same steps as above).
+          To remove a plugin later, use its uninstaller in the folder Uninstallers (double-click it, same as the installers).
           TXT
           sed -i 's/^          //' "Dani Koenig - All Plugins/READ ME FIRST.txt"
           ls -l "Dani Koenig - All Plugins"
