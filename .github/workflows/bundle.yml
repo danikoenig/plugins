@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if no plugin changed'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,7 +19,23 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - name: Skip if no plugin changed (the nightly run must not inflate the download counters)
+        id: check
+        run: |
+          set -e
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
+            echo "$r $(gh api "repos/danikoenig/$r/releases/latest" --jq '[.tag_name] + [.assets[].id | tostring] | join(" ")')"
+          done > bundle.sha256
+          test "$(wc -l < bundle.sha256 | tr -d ' ')" -eq 14
+          rm -rf prev && mkdir prev
+          gh release download -R "$GITHUB_REPOSITORY" all-plugins -p bundle.sha256 -D prev 2>/dev/null || true
+          if [ "${{ inputs.force }}" != "true" ] && [ -f prev/bundle.sha256 ] && cmp -s prev/bundle.sha256 bundle.sha256; then
+            echo "build=false" >> "$GITHUB_OUTPUT"; echo "No plugin changed, skipping."
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Collect the newest installers and manuals
+        if: steps.check.outputs.build == 'true'
         run: |
           set -e
           mkdir -p "Dani Koenig - All Plugins"
@@ -39,8 +60,9 @@ jobs:
           test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 14
           zip -r Dani-Koenig-All-Plugins-macOS.zip "Dani Koenig - All Plugins"
       - name: Publish release asset
+        if: steps.check.outputs.build == 'true'
         run: |
           gh release view -R "$GITHUB_REPOSITORY" all-plugins >/dev/null 2>&1 || \
             gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 14 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
-          gh release upload -R "$GITHUB_REPOSITORY" all-plugins Dani-Koenig-All-Plugins-macOS.zip --clobber
+          gh release upload -R "$GITHUB_REPOSITORY" all-plugins Dani-Koenig-All-Plugins-macOS.zip bundle.sha256 --clobber
           gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 14 plugins (ZIP)"

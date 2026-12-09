@@ -24,15 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download the newest single installers
+      - name: Fingerprint of the current releases (no download, so the download counters stay clean)
         run: |
           set -e
-          mkdir -p in
           for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
-            gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -D in
-          done
-          test "$(ls in/*-Installer.pkg | wc -l | tr -d ' ')" -eq 14
-          (cd in && shasum -a 256 *-Installer.pkg) > inputs.sha256
+            echo "$r $(gh api "repos/danikoenig/$r/releases/latest" --jq '[.tag_name] + [.assets[].id | tostring] | join(" ")')"
+          done > inputs.sha256
+          test "$(wc -l < inputs.sha256 | tr -d ' ')" -eq 14
           cat inputs.sha256
 
       - name: Skip if nothing changed
@@ -46,6 +44,16 @@ jobs:
           else
             echo "build=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Download the newest single installers
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -e
+          mkdir -p in
+          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
+            gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -D in
+          done
+          test "$(ls in/*-Installer.pkg | wc -l | tr -d ' ')" -eq 14
 
       - name: Import Developer ID certificates
         if: steps.check.outputs.build == 'true'
