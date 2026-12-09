@@ -23,10 +23,10 @@ jobs:
         id: check
         run: |
           set -e
-          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
             echo "$r $(gh api "repos/danikoenig/$r/releases/latest" --jq '[.tag_name] + [.assets[].id | tostring] | join(" ")')"
           done > bundle.sha256
-          test "$(wc -l < bundle.sha256 | tr -d ' ')" -eq 14
+          test "$(wc -l < bundle.sha256 | tr -d ' ')" -eq 15
           rm -rf prev && mkdir prev
           gh release download -R "$GITHUB_REPOSITORY" all-plugins -p bundle.sha256 -D prev 2>/dev/null || true
           if [ "${{ inputs.force }}" != "true" ] && [ -f prev/bundle.sha256 ] && cmp -s prev/bundle.sha256 bundle.sha256; then
@@ -39,13 +39,13 @@ jobs:
         run: |
           set -e
           mkdir -p "Dani Koenig - All Plugins"
-          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
+          for r in TheOne siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge chop; do
             gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -p '*-Uninstaller.pkg' -p '*-Manual-*.pdf' -D "Dani Koenig - All Plugins"
           done
           mkdir -p "Dani Koenig - All Plugins/Uninstallers"
           mv "Dani Koenig - All Plugins"/*-Uninstaller.pkg "Dani Koenig - All Plugins/Uninstallers/"
           cat > "Dani Koenig - All Plugins/READ ME FIRST.txt" <<'TXT'
-          All 14 plugins by Dani Koenig - macOS (Apple Silicon)
+          All 15 plugins by Dani Koenig - macOS (Apple Silicon)
 
           1. Double-click an installer (*-Installer.pkg). One per plugin.
           2. Click Continue and Install. Repeat for the other plugins.
@@ -56,13 +56,13 @@ jobs:
           TXT
           sed -i 's/^          //' "Dani Koenig - All Plugins/READ ME FIRST.txt"
           ls -l "Dani Koenig - All Plugins"
-          test "$(ls "Dani Koenig - All Plugins"/*-Installer.pkg | wc -l)" -eq 14
-          test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 14
+          test "$(ls "Dani Koenig - All Plugins"/*-Installer.pkg | wc -l)" -eq 15
+          test "$(ls "Dani Koenig - All Plugins/Uninstallers"/*.pkg | wc -l)" -eq 15
           zip -r Dani-Koenig-All-Plugins-macOS.zip "Dani Koenig - All Plugins"
       - name: Publish release asset
         if: steps.check.outputs.build == 'true'
         run: |
           gh release view -R "$GITHUB_REPOSITORY" all-plugins >/dev/null 2>&1 || \
-            gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 14 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
+            gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 15 plugins (ZIP)" --notes "All installers and manuals in one ZIP. Rebuilt every night." --latest
           gh release upload -R "$GITHUB_REPOSITORY" all-plugins Dani-Koenig-All-Plugins-macOS.zip bundle.sha256 --clobber
-          gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 14 plugins (ZIP)"
+          gh release edit -R "$GITHUB_REPOSITORY" all-plugins --title "All 15 plugins (ZIP)"

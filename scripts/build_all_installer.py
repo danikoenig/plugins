@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the combined installer (unsigned) from the 14 single installers.
+"""Builds the combined installer (unsigned) from the 15 single installers.
 
 usage: build_all_installer.py <dir with *-Installer.pkg> <work dir>
 Writes <work>/distribution.xml, <work>/resources/ and <work>/flat/*.pkg
@@ -15,6 +15,7 @@ PLUGINS = [
     ("Scrape", "Scrape", "scrape"),
     ("OneShooter", "One Shooter", "oneshooter"),
     ("QuadShooter", "Quad Shooter", "quadshooter"),
+    ("Chop", "CHOP", "chop"),
     ("DriftStation", "Drift Station", "driftstation"),
     ("Filterbank", "Filterbank", "filterbank"),
     ("Knack", "Knack", "knack"),

@@ -1,7 +1,7 @@
 Dani Koenig - All Plugins
 free plug-ins for macOS (Apple Silicon)
 
-All 14 plug-ins in one installer: The One, Siren, Scrape, One Shooter, Quad Shooter, Drift Station, Filterbank, Knack, Gain, Remember, Surge, Dub Delay, Grinder and Repetitor.
+All 15 plug-ins in one installer: The One, Siren, Scrape, One Shooter, Quad Shooter, CHOP, Drift Station, Filterbank, Knack, Gain, Remember, Surge, Dub Delay, Grinder and Repetitor.
 
 Each one is installed as VST3, Audio Unit and CLAP.
 In the next steps you can click "Customize" and untick the plug-ins you do not want.
@@ -10,4 +10,4 @@ Requirements: Apple Silicon Mac (M1 or newer), macOS 11 or newer.
 
 ---
 
-Alle 14 Plugins in einem Installer. Unter "Anpassen" kannst du Plugins abwaehlen, die du nicht brauchst.
+Alle 15 Plugins in einem Installer. Unter "Anpassen" kannst du Plugins abwaehlen, die du nicht brauchst.
