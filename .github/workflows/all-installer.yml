@@ -1,0 +1,105 @@
+name: All-in-one installer
+
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if no plugin changed'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the newest single installers
+        run: |
+          set -e
+          mkdir -p in
+          for r in TheOne Siren Scrape OneShooter QuadShooter DriftStation Filterbank Grinder Repetitor Knack Gain DubDelay Remember Surge; do
+            gh release download -R "danikoenig/$r" -p '*-Installer.pkg' -D in
+          done
+          test "$(ls in/*-Installer.pkg | wc -l | tr -d ' ')" -eq 14
+          (cd in && shasum -a 256 *-Installer.pkg) > inputs.sha256
+          cat inputs.sha256
+
+      - name: Skip if nothing changed
+        id: check
+        run: |
+          rm -rf prev && mkdir prev
+          gh release download -R "$GITHUB_REPOSITORY" all-plugins -p inputs.sha256 -D prev 2>/dev/null || true
+          if [ "${{ inputs.force }}" != "true" ] && [ -f prev/inputs.sha256 ] && cmp -s prev/inputs.sha256 inputs.sha256; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "No plugin changed since the last build, skipping."
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Import Developer ID certificates
+        if: steps.check.outputs.build == 'true'
+        env:
+          P12_BASE64: ${{ secrets.MACOS_CERTS_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTS_P12_PASSWORD }}
+        run: |
+          KC="$RUNNER_TEMP/signing.keychain-db"
+          KC_PASS="$(uuidgen)"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/certs.p12"
+          security create-keychain -p "$KC_PASS" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KC_PASS" "$KC"
+          security import "$RUNNER_TEMP/certs.p12" -k "$KC" -P "$P12_PASSWORD" -A -t cert -f pkcs12
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KC_PASS" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/certs.p12"
+          INST_ID=$(security find-identity "$KC" | grep "Developer ID Installer" | head -1 | awk '{print $2}')
+          test -n "$INST_ID" || { echo "No Developer ID Installer certificate found"; exit 1; }
+          echo "INST_ID=$INST_ID" >> "$GITHUB_ENV"
+
+      - name: Build the combined installer
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -e
+          python3 scripts/build_all_installer.py in work
+          mkdir -p dist
+          productbuild --distribution work/distribution.xml --resources work/resources \
+            --package-path work/flat --sign "$INST_ID" --timestamp \
+            "dist/Dani-Koenig-All-Plugins-Installer.pkg"
+          pkgutil --check-signature dist/Dani-Koenig-All-Plugins-Installer.pkg
+          ls -l dist
+
+      - name: Notarize and staple
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -e
+          PKG=dist/Dani-Koenig-All-Plugins-Installer.pkg
+          xcrun notarytool submit "$PKG" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_APP_PASSWORD" --wait --timeout 40m 2>&1 | tee notary.log
+          if ! grep -q "status: Accepted" notary.log; then
+            ID=$(awk '/^ *id:/{print $2; exit}' notary.log)
+            [ -n "$ID" ] && xcrun notarytool log "$ID" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" || true
+            echo "Notarization failed"; exit 1
+          fi
+          xcrun stapler staple "$PKG"
+          xcrun stapler validate "$PKG"
+          spctl -a -vvv -t install "$PKG"
+
+      - name: Publish to the all-plugins release
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -e
+          gh release view -R "$GITHUB_REPOSITORY" all-plugins >/dev/null 2>&1 || \
+            gh release create -R "$GITHUB_REPOSITORY" all-plugins --title "All 14 plugins" --notes "All installers and manuals. Rebuilt automatically." --latest
+          gh release upload -R "$GITHUB_REPOSITORY" all-plugins \
+            dist/Dani-Koenig-All-Plugins-Installer.pkg inputs.sha256 --clobber
