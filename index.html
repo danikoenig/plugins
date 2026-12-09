@@ -139,6 +139,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac,var(--or));outli
 .lhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .lhead h2{font-size:34px;line-height:1.1;margin:0;font-weight:800;display:flex;align-items:center;gap:12px}
 .lhead p{margin:0;color:var(--mute)}
+.howto{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:18px 28px;align-items:center;margin:0 0 34px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.howto video{width:100%;border-radius:12px;background:#000;display:block}
+.howto b{display:block;font-size:20px;margin-bottom:6px}
+.howto p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:560px){.howto{grid-template-columns:1fr}.howto video{max-width:240px}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s;margin:0;padding:0;list-style:none}
 .steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--or);color:var(--or);font-weight:700;margin-bottom:12px}
@@ -214,6 +219,7 @@ html{scroll-padding-top:112px}
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. Download, double-click, done.</p></div>
     <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">14</span> plugins (about 90 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">14</span> (Installer)</span></a></div>
+    <div class="howto"><video controls playsinline preload="metadata" poster="media/How-to-Install.jpg" src="media/How-to-Install.mp4"></video><div><b>How to</b><p>32 seconds: install all 14 plugins with one installer, or one plugin at a time.</p></div></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
       <li><b>Double-click it</b><p>The installers are signed and notarized by Apple, so they open without a warning. If macOS asks whether you want to open it, click Open.</p></li>
