@@ -49,15 +49,16 @@ for name, title, pid in PLUGINS:
         sys.exit(f"no pkg-ref with file found in {name}")
     ids = []
     for ref_id, version, fname in found:
-        comp = os.path.join(out, fname.strip())
-        target = os.path.join(flat, fname.strip())
+        fname = fname.strip().lstrip('#')   # productbuild writes '#Name.pkg'
+        comp = os.path.join(out, fname)
+        target = os.path.join(flat, fname)
         if os.path.isdir(comp):
             subprocess.run(["pkgutil", "--flatten", comp, target], check=True)
         elif os.path.isfile(comp):
             shutil.copy(comp, target)
         else:
             sys.exit(f"component missing: {comp}")
-        refs.append(f'    <pkg-ref id={quoteattr(ref_id)} version={quoteattr(version)} onConclusion="none">{escape(fname.strip())}</pkg-ref>')
+        refs.append(f'    <pkg-ref id={quoteattr(ref_id)} version={quoteattr(version)} onConclusion="none">{escape(fname)}</pkg-ref>')
         ids.append(ref_id)
     cid = f"ch.danikoenig.all.{pid}"
     outline.append(f'        <line choice="{cid}"/>')
