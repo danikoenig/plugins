@@ -1,80 +1,85 @@
 {
-  "DriftStation": 133,
-  "DubDelay": 40,
-  "Filterbank": 37,
-  "Gain": 59,
-  "Grinder": 32,
-  "Knack": 33,
-  "OneShooter": 28,
-  "QuadShooter": 29,
-  "Remember": 48,
-  "Repetitor": 29,
-  "Scrape": 26,
-  "Surge": 11,
-  "TheOne": 16,
-  "_zip": 9,
-  "siren": 51,
-  "_total": 581,
+  "Chop": 4,
+  "DriftStation": 134,
+  "DubDelay": 54,
+  "Filterbank": 54,
+  "Gain": 73,
+  "Grinder": 50,
+  "Knack": 48,
+  "OneShooter": 45,
+  "QuadShooter": 47,
+  "Remember": 60,
+  "Repetitor": 49,
+  "Scrape": 40,
+  "Surge": 26,
+  "TheOne": 19,
+  "_zip": 12,
+  "siren": 53,
+  "_total": 768,
   "_state": {
+    "Chop": {
+      "carry": 0,
+      "last": 4
+    },
     "DriftStation": {
       "carry": 127,
-      "last": 6
+      "last": 7
     },
     "DubDelay": {
       "carry": 35,
-      "last": 5
+      "last": 19
     },
     "Filterbank": {
       "carry": 32,
-      "last": 5
+      "last": 22
     },
     "Gain": {
       "carry": 54,
-      "last": 5
+      "last": 19
     },
     "Grinder": {
       "carry": 27,
-      "last": 5
+      "last": 23
     },
     "Knack": {
       "carry": 28,
-      "last": 5
+      "last": 20
     },
     "OneShooter": {
       "carry": 23,
-      "last": 5
+      "last": 22
     },
     "QuadShooter": {
       "carry": 24,
-      "last": 5
+      "last": 23
     },
     "Remember": {
       "carry": 43,
-      "last": 5
+      "last": 17
     },
     "Repetitor": {
       "carry": 24,
-      "last": 5
+      "last": 25
     },
     "Scrape": {
       "carry": 20,
-      "last": 6
+      "last": 20
     },
     "Surge": {
       "carry": 6,
-      "last": 5
+      "last": 20
     },
     "TheOne": {
       "carry": 11,
-      "last": 5
+      "last": 8
     },
     "_zip": {
-      "carry": 0,
-      "last": 9
+      "carry": 9,
+      "last": 3
     },
     "siren": {
       "carry": 45,
-      "last": 6
+      "last": 8
     }
   }
 }
