@@ -16,6 +16,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Knack | Clipper | [Knack](https://github.com/danikoenig/Knack) |
 | Gain | Gain staging utility | [Gain](https://github.com/danikoenig/Gain) |
 | Dub Delay | Dub delay | [DubDelay](https://github.com/danikoenig/DubDelay) |
+| Phased | Stereo phaser | [Phased](https://github.com/danikoenig/Phased) |
 | Remember | Always-on recorder | [Remember](https://github.com/danikoenig/Remember) |
 | Surge | Riser and downlifter generator | [Surge](https://github.com/danikoenig/Surge) |
 
