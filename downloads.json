@@ -1,82 +1,82 @@
 {
-  "Chop": 24,
-  "DriftStation": 166,
-  "DubDelay": 66,
-  "Filterbank": 68,
-  "Gain": 86,
-  "Grinder": 71,
-  "Knack": 61,
-  "OneShooter": 59,
-  "Phased": 5,
-  "QuadShooter": 67,
-  "Remember": 73,
-  "Repetitor": 65,
-  "Scrape": 55,
-  "Surge": 44,
-  "TheOne": 85,
+  "Chop": 33,
+  "DriftStation": 170,
+  "DubDelay": 73,
+  "Filterbank": 75,
+  "Gain": 92,
+  "Grinder": 79,
+  "Knack": 67,
+  "OneShooter": 66,
+  "Phased": 11,
+  "QuadShooter": 75,
+  "Remember": 79,
+  "Repetitor": 73,
+  "Scrape": 60,
+  "Surge": 52,
+  "TheOne": 98,
   "_zip": 33,
-  "siren": 85,
-  "_total": 1113,
+  "siren": 101,
+  "_total": 1237,
   "_state": {
     "Chop": {
-      "carry": 0,
-      "last": 24
+      "carry": 24,
+      "last": 9
     },
     "DriftStation": {
-      "carry": 127,
-      "last": 39
+      "carry": 166,
+      "last": 4
     },
     "DubDelay": {
       "carry": 35,
-      "last": 31
+      "last": 38
     },
     "Filterbank": {
       "carry": 32,
-      "last": 36
+      "last": 43
     },
     "Gain": {
       "carry": 54,
-      "last": 32
+      "last": 38
     },
     "Grinder": {
       "carry": 61,
-      "last": 10
+      "last": 18
     },
     "Knack": {
       "carry": 28,
-      "last": 33
+      "last": 39
     },
     "OneShooter": {
       "carry": 23,
-      "last": 36
+      "last": 43
     },
     "Phased": {
       "carry": 0,
-      "last": 5
+      "last": 11
     },
     "QuadShooter": {
       "carry": 63,
-      "last": 4
+      "last": 12
     },
     "Remember": {
       "carry": 43,
-      "last": 30
+      "last": 36
     },
     "Repetitor": {
       "carry": 24,
-      "last": 41
+      "last": 49
     },
     "Scrape": {
       "carry": 20,
-      "last": 35
+      "last": 40
     },
     "Surge": {
       "carry": 6,
-      "last": 38
+      "last": 46
     },
     "TheOne": {
       "carry": 11,
-      "last": 74
+      "last": 87
     },
     "_zip": {
       "carry": 33,
@@ -84,7 +84,7 @@
     },
     "siren": {
       "carry": 45,
-      "last": 40
+      "last": 56
     }
   }
 }
