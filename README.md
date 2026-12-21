@@ -9,6 +9,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Siren | Drone synth | [siren](https://github.com/danikoenig/siren) |
 | One Shooter | Sample player | [OneShooter](https://github.com/danikoenig/OneShooter) |
 | Quad Shooter | 4-slot sample player | [QuadShooter](https://github.com/danikoenig/QuadShooter) |
+| CHOPPER | Loop chopper with step sequencer | [Chopper](https://github.com/danikoenig/Chopper) |
 | Drift Station | Drifting memory processor | [DriftStation](https://github.com/danikoenig/DriftStation) |
 | Grinder | Step sequencer | [Grinder](https://github.com/danikoenig/Grinder) |
 | Repetitor | MIDI generator | [Repetitor](https://github.com/danikoenig/Repetitor) |
