@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer p{margin:0;max-width:60ch}
 
-/* Plugin-Leiste immer in eigener Zeile unter dem Logo (16 Plugins passen nicht neben Install/GitHub) */
+/* Plugin-Leiste immer in eigener Zeile unter dem Logo (17 Plugins passen nicht neben Install/GitHub) */
 .bar{flex-wrap:wrap;column-gap:8px;min-height:56px}
 .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
 .pn::-webkit-scrollbar{display:none}
@@ -211,7 +211,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">16</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Tgemz-AO6fc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">17</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Tgemz-AO6fc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -226,7 +226,7 @@ html{scroll-padding-top:112px}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. Download, double-click, done.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">16</span> plugins (about 90 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">16</span> (Installer)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">17</span> plugins (about 90 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">17</span> (Installer)</span></a></div>
     <div class="howto"><button class="hv" type="button" data-yt="5igZjJ4mktI" aria-label="Play How to video"><img src="media/How-to-Install.jpg" alt="How to install" loading="lazy"><span></span></button><div><b>How to</b><p>31 seconds: install all plugins with one installer, or one plugin at a time. Every plugin comes as VST3, AU, CLAP and Standalone app.</p></div></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
@@ -282,7 +282,7 @@ document.addEventListener("click",function(e){var b=e.target.closest(".hv");if(!
      sub:'A slicer sampler. Drop a drum loop, CHOP cuts it into slices and puts them on 16 pads, each with its own mixer channel.',
      feat:['Transient slicing with sensitivity like ReCycle, or a 4, 8 or 16 grid that snaps to the hits. Every cut on a zero crossing','Plays like a REX file: no time-stretch, the loop length in bars gives the original tempo','Move, add and delete markers, drag slices onto pads. Drag a slice as WAV or the whole loop as MIDI into your DAW','DRAG AUDIO renders the loop through mixer and effects, DRAG TAKE grabs the last bars you played, fader rides included','Mixer with 16 channels: DJ filter, delay and room sends, gain, fader and MPC-style mute groups. LINK couples both banks','Snapshots: 6 volume grooves that give a swing feel, plus your own mixer snapshots with sends and effects. DEPTH knob, switch them live on MIDI notes from C3','Velocity sensitivity, transient designer, tempo-synced delay with presets, short drum room, soft / hard clipper with mix','Four themes: Init, Light Gray, Dark and Colorblind','PITCH per slice, fine around the middle, varispeed like an old hardware sampler','BOUNCE: when a held note outlasts the slice, it keeps playing backwards, like the alternating loop of the Akai S950'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'iaUDBUJ5zkk'},
-    {kind:'Loop chopper with sequencer', repo:'Chopper', name:'CHOPPER', ver:'1.0.0', c:'#ff9a4d', img:'chopper', wide:true, isNew:true, single:true, note:'Not in the all-in-one installer yet. If macOS blocks this first build: System Settings > Privacy & Security > Open Anyway.',
+    {kind:'Loop chopper with sequencer', repo:'Chopper', name:'CHOPPER', ver:'1.0.0', c:'#ff9a4d', img:'chopper', wide:true, isNew:true,
      sub:'CHOP and Grinder in one. Drop in a loop, 16 steps play its slices in a new order, and a kick gives you the pulse.',
      feat:['One channel strip per step: slice, on / mute, octave, color, delay, room, gain, pitch and volume','CHOP IT makes a new pattern from your loop. AMOUNT sets how far it goes, DENSITY how many hits. Undo included','Loop browser: add your folders, click to listen. While it plays, a click swaps the loop in place, A / B compares the last two','Detects length and tempo of a loop when you load it','Patterns A to D with their own rate and length, switch them by MIDI note or automation','Kick generator with 6 patterns, ghosts and fills','Drag the result into your DAW: as WAV with or without the kick, or as MIDI','Slicing from CHOP: transients or grid, markers with lock and zoom'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:''},
