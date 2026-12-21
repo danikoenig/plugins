@@ -1,90 +1,95 @@
 {
-  "Chop": 43,
-  "DriftStation": 178,
-  "DubDelay": 81,
-  "Filterbank": 79,
-  "Gain": 101,
-  "Grinder": 90,
-  "Knack": 75,
-  "OneShooter": 74,
-  "Phased": 19,
-  "QuadShooter": 85,
-  "Remember": 84,
-  "Repetitor": 83,
-  "Scrape": 70,
-  "Surge": 61,
-  "TheOne": 107,
-  "_zip": 40,
-  "siren": 110,
-  "_total": 1380,
+  "Chop": 48,
+  "Chopper": 1,
+  "DriftStation": 185,
+  "DubDelay": 84,
+  "Filterbank": 80,
+  "Gain": 104,
+  "Grinder": 93,
+  "Knack": 77,
+  "OneShooter": 78,
+  "Phased": 21,
+  "QuadShooter": 89,
+  "Remember": 87,
+  "Repetitor": 86,
+  "Scrape": 74,
+  "Surge": 66,
+  "TheOne": 115,
+  "_zip": 49,
+  "siren": 117,
+  "_total": 1454,
   "_state": {
     "Chop": {
       "carry": 24,
-      "last": 19
+      "last": 24
+    },
+    "Chopper": {
+      "carry": 0,
+      "last": 1
     },
     "DriftStation": {
       "carry": 166,
-      "last": 12
+      "last": 19
     },
     "DubDelay": {
       "carry": 73,
-      "last": 8
+      "last": 11
     },
     "Filterbank": {
       "carry": 75,
-      "last": 4
+      "last": 5
     },
     "Gain": {
       "carry": 92,
-      "last": 9
+      "last": 12
     },
     "Grinder": {
       "carry": 61,
-      "last": 29
+      "last": 32
     },
     "Knack": {
       "carry": 67,
-      "last": 8
+      "last": 10
     },
     "OneShooter": {
       "carry": 23,
-      "last": 51
+      "last": 55
     },
     "Phased": {
       "carry": 11,
-      "last": 8
+      "last": 10
     },
     "QuadShooter": {
       "carry": 63,
-      "last": 22
+      "last": 26
     },
     "Remember": {
       "carry": 79,
-      "last": 5
+      "last": 8
     },
     "Repetitor": {
       "carry": 24,
-      "last": 59
+      "last": 62
     },
     "Scrape": {
       "carry": 20,
-      "last": 50
+      "last": 54
     },
     "Surge": {
       "carry": 6,
-      "last": 55
+      "last": 60
     },
     "TheOne": {
       "carry": 11,
-      "last": 96
+      "last": 104
     },
     "_zip": {
       "carry": 33,
-      "last": 7
+      "last": 16
     },
     "siren": {
       "carry": 45,
-      "last": 65
+      "last": 72
     }
   }
 }
