@@ -1,87 +1,87 @@
 {
-  "Chop": 58,
-  "Chopper": 6,
-  "DriftStation": 211,
-  "DubDelay": 101,
-  "Filterbank": 96,
-  "Gain": 120,
-  "Grinder": 110,
-  "Knack": 91,
-  "OneShooter": 93,
-  "Phased": 36,
-  "QuadShooter": 109,
-  "Remember": 101,
-  "Repetitor": 104,
-  "Scrape": 88,
-  "Surge": 81,
-  "TheOne": 146,
+  "Chop": 61,
+  "Chopper": 9,
+  "DriftStation": 216,
+  "DubDelay": 104,
+  "Filterbank": 99,
+  "Gain": 122,
+  "Grinder": 113,
+  "Knack": 92,
+  "OneShooter": 95,
+  "Phased": 39,
+  "QuadShooter": 110,
+  "Remember": 104,
+  "Repetitor": 106,
+  "Scrape": 90,
+  "Surge": 84,
+  "TheOne": 154,
   "_zip": 63,
-  "siren": 137,
-  "_total": 1751,
+  "siren": 139,
+  "_total": 1800,
   "_state": {
     "Chop": {
       "carry": 48,
-      "last": 10
+      "last": 13
     },
     "Chopper": {
       "carry": 4,
-      "last": 2
+      "last": 5
     },
     "DriftStation": {
       "carry": 166,
-      "last": 45
+      "last": 50
     },
     "DubDelay": {
       "carry": 73,
-      "last": 28
+      "last": 31
     },
     "Filterbank": {
       "carry": 75,
-      "last": 21
+      "last": 24
     },
     "Gain": {
       "carry": 92,
-      "last": 28
+      "last": 30
     },
     "Grinder": {
       "carry": 61,
-      "last": 49
+      "last": 52
     },
     "Knack": {
       "carry": 67,
-      "last": 24
+      "last": 25
     },
     "OneShooter": {
       "carry": 23,
-      "last": 70
+      "last": 72
     },
     "Phased": {
       "carry": 11,
-      "last": 25
+      "last": 28
     },
     "QuadShooter": {
       "carry": 63,
-      "last": 46
+      "last": 47
     },
     "Remember": {
       "carry": 79,
-      "last": 22
+      "last": 25
     },
     "Repetitor": {
       "carry": 24,
-      "last": 80
+      "last": 82
     },
     "Scrape": {
       "carry": 20,
-      "last": 68
+      "last": 70
     },
     "Surge": {
       "carry": 6,
-      "last": 75
+      "last": 78
     },
     "TheOne": {
       "carry": 11,
-      "last": 135
+      "last": 143
     },
     "_zip": {
       "carry": 54,
@@ -89,7 +89,7 @@
     },
     "siren": {
       "carry": 45,
-      "last": 92
+      "last": 94
     }
   }
 }
