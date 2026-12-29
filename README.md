@@ -11,6 +11,7 @@ Download page for my free macOS plugins (VST3, Audio Unit, CLAP). One stage on t
 | Quad Shooter | 4-slot sample player | [QuadShooter](https://github.com/danikoenig/QuadShooter) |
 | CHOPPER | Loop chopper with step sequencer | [Chopper](https://github.com/danikoenig/Chopper) |
 | Drift Station | Drifting memory processor | [DriftStation](https://github.com/danikoenig/DriftStation) |
+| Chorder | Chord player (MIDI) | [Chorder](https://github.com/danikoenig/Chorder) |
 | Grinder | Step sequencer | [Grinder](https://github.com/danikoenig/Grinder) |
 | Repetitor | MIDI generator | [Repetitor](https://github.com/danikoenig/Repetitor) |
 | Filterbank | Stereo filter with distortion | [Filterbank](https://github.com/danikoenig/Filterbank) |

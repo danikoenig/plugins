@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the combined installer (unsigned) from the 17 single installers.
+"""Builds the combined installer (unsigned) from the 18 single installers.
 
 usage: build_all_installer.py <dir with *-Installer.pkg> <work dir>
 Writes <work>/distribution.xml, <work>/resources/ and <work>/flat/*.pkg
@@ -25,6 +25,7 @@ PLUGINS = [
     ("Surge", "Surge", "surge"),
     ("DubDelay", "Dub Delay", "dubdelay"),
     ("Phased", "Phased", "phased"),
+    ("Chorder", "Chorder", "chorder"),
     ("Grinder", "Grinder", "grinder"),
     ("Repetitor", "Repetitor", "repetitor"),
 ]
