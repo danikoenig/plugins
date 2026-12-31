@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plugins by Dani Koenig</title>
-<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, CHOP, CHOPPER, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Phased, Remember, Surge.">
+<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, CHOP, CHOPPER, KEEPER, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Phased, Remember, Surge.">
 <meta property="og:title" content="Plugins by Dani Koenig">
 <meta property="og:description" content="Free VST3 / AU / CLAP plugins for macOS. A polyphonic synth, sample players, drones, MIDI tools and a clipper.">
 <meta property="og:image" content="img/the-one.jpg">
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer p{margin:0;max-width:60ch}
 
-/* Plugin-Leiste immer in eigener Zeile unter dem Logo (18 Plugins passen nicht neben Install/GitHub) */
+/* Plugin-Leiste immer in eigener Zeile unter dem Logo (19 Plugins passen nicht neben Install/GitHub) */
 .bar{flex-wrap:wrap;column-gap:8px;min-height:56px}
 .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
 .pn::-webkit-scrollbar{display:none}
@@ -211,7 +211,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">18</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">19</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -226,7 +226,7 @@ html{scroll-padding-top:112px}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. Download, double-click, done.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">18</span> plugins (about 110 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">18</span> (Installer)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">19</span> plugins (about 110 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">19</span> (Installer)</span></a></div>
     <div class="howto"><button class="hv" type="button" data-yt="5igZjJ4mktI" aria-label="Play How to video"><img src="media/How-to-Install.jpg" alt="How to install" loading="lazy"><span></span></button><div><b>How to</b><p>31 seconds: install all plugins with one installer, or one plugin at a time. Every plugin comes as VST3, AU, CLAP and Standalone app.</p></div></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
@@ -278,14 +278,18 @@ document.addEventListener("click",function(e){var b=e.target.closest(".hv");if(!
      sub:'Sample player with 4 slots. Blend four samples with one dot on the XY pad.',
      feat:['4 slots with edit row: start, level, pan, envelope, pitch, tone, cut','Auto analysis: every sample gets a category and a root note. Key Lock and Key Sync keep all slots in tune','Melody preview: with Chromatic on, the sample you select in the library plays along with your MIDI melody, in the pitch of the lead slot','Time per slot: play each layer up to 40 ms early or late, for loose, human layers','Delay, reverb and clipper in a chain you can reorder'],
      meta:['VST3','AU','CLAP','Instrument'], reel:''},
-    {kind:'Slicer sampler', repo:'Chop', name:'CHOP', ver:'1.8.1', c:'#ff9a4d', img:'chop', isNew:true,
+    {kind:'Slicer sampler', repo:'Chop', name:'CHOP', ver:'1.8.2', c:'#ff9a4d', img:'chop', isNew:true,
      sub:'A slicer sampler. Drop a drum loop, CHOP cuts it into slices and puts them on 16 pads, each with its own mixer channel.',
      feat:['Loop browser: add your folders, click to listen, double-click to load. Length and tempo are detected','OFFSET per pad plays a hit 1 to 3 sixteenths later, ALL sends every slice into delay or room at once','REV and FADE per pad, SPLIT cuts a slice in 2 or 4, MONO lets every new slice cut off the last','Transient slicing with sensitivity like ReCycle, or a 4, 8 or 16 grid that snaps to the hits. Every cut on a zero crossing','Plays like a REX file: no time-stretch, the loop length in bars gives the original tempo','Move, add and delete markers, drag slices onto pads. Drag a slice as WAV or the whole loop as MIDI into your DAW','DRAG AUDIO renders the loop through mixer and effects, DRAG TAKE grabs the last bars you played, fader rides included','Mixer with 16 channels: DJ filter, delay and room sends, gain, fader and MPC-style mute groups. LINK couples both banks','Snapshots: 6 volume grooves that give a swing feel, plus your own mixer snapshots with sends and effects. DEPTH knob, switch them live on MIDI notes from C3','Velocity sensitivity, transient designer, tempo-synced delay with presets, short drum room, soft / hard clipper with mix','Four themes: Init, Light Gray, Dark and Colorblind','PITCH per slice, fine around the middle, varispeed like an old hardware sampler','BOUNCE: when a held note outlasts the slice, it keeps playing backwards, like the alternating loop of the Akai S950'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'iaUDBUJ5zkk'},
-    {kind:'Loop chopper with drum grid', repo:'Chopper', name:'CHOPPER', ver:'2.0.1', c:'#ff9a4d', img:'chopper', wide:true, isNew:true,
+    {kind:'Loop chopper with drum grid', repo:'Chopper', name:'CHOPPER', ver:'2.0.2', c:'#ff9a4d', img:'chopper', wide:true, isNew:true,
      sub:'A drum machine made from your loop. 16 slices on 16 pads, a drum grid plays them, and every step has lanes like a hardware sequencer.',
      feat:['16 pads, playable from MIDI, each with pitch, level, pan, color, attack, decay, sends, reverse and choke','Drum grid: rows are the pads, columns the steps. Mono or poly','Lanes like on the OXI ONE: velocity, gate, chance, ratchet, filter and pitch, drawn with the mouse, each with its own length','Filter for every hit with cutoff, resonance and envelope','ORIGINAL plays the loop as it is, RANDOM makes a new pattern. Patterns A to D, undo included','Loop browser: add your folders, click to listen. While it plays, a click swaps the loop in place','Detects length and tempo of a loop when you load it','Marker handles with numbers and a lock, transients or grid, split slices','Drag the result into your DAW: as WAV or as MIDI'],
      meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'OPD0QB0nOxI'},
+    {kind:'Sound catcher and sampler', repo:'Keeper', name:'KEEPER', ver:'1.0.0', c:'#ff9a4d', img:'keeper', wide:true, isNew:true,
+     sub:'Play freely, keep the good ones. KEEPER listens to another track, turns every sound into a slice and puts your favourites on 16 pads.',
+     feat:['The tape runs while you play and pauses in silence. It holds the last two minutes of sound, from any track through the sidechain input','Every sound becomes a slice: chords, drums, anything. Sensitivity sets how easily a new one starts, or mark your own','KEEP puts the last sound on the next free pad: button, sustain pedal or MIDI note, so your hands stay on the keys','KEEP ALL fills the pads in the order you played. Drag all pads at once into a Drum Rack, one WAV per pad','16 pads from C1 at the bottom left, like in Ableton and Bitwig, with the standard MIDI drum names','One envelope for all pads or an own one per pad, plus start, end, pitch and level. Every pad has its own colour','Auto select: play a pad by MIDI and its sound and envelope show up','No sidechain at hand? Drop an audio file on the tape'],
+     meta:['VST3','AU','CLAP','Instrument']},
     {kind:'Reverb and multi-effect', repo:'DriftStation', name:'Drift Station', ver:'1.5.2', c:'#4fd1e0', img:'drift-station',
      sub:'Drifting memory processor. Records what you feed it and keeps recombining it into evolving drones.',
      feat:['2 Delays, 4 Delays, Giant Reverb and Granular, each in 3 sizes','Pitch stays steady, made for soloing over a recorded drone','Tempo fader like an SL-1200: varispeed with tape pitch, 8 %, 16 % or TAPE range, plus Transpose and feedback up to 1.25','Slow left-right sway like the hardware, resizable window'],
