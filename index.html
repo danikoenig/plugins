@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plugins by Dani Koenig</title>
-<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, CHOP, CHOPPER, KEEPER, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Phased, Remember, Surge.">
+<meta name="description" content="Free VST3, Audio Unit and CLAP plugins for macOS (Apple Silicon) by Dani Koenig: The One, Siren, One Shooter, Quad Shooter, CHOP, CHOPPER, KEEPER, FOURGE, Drift Station, Filterbank, Repetitor, Grinder, Knack, Gain, Dub Delay, Phased, Remember, Surge.">
 <meta property="og:title" content="Plugins by Dani Koenig">
 <meta property="og:description" content="Free VST3 / AU / CLAP plugins for macOS. A polyphonic synth, sample players, drones, MIDI tools and a clipper.">
 <meta property="og:image" content="img/the-one.jpg">
@@ -172,10 +172,11 @@ footer .ltree b{display:block;font-size:20px;margin-bottom:4px}
 footer .ltree span span{color:var(--mute);font-size:15px}
 footer .ltree:hover b{color:var(--or)}
 
-/* Plugin-Leiste immer in eigener Zeile unter dem Logo (19 Plugins passen nicht neben Install/GitHub) */
+/* Plugin-Leiste immer in eigener Zeile unter dem Logo (20 Plugins passen nicht neben Install/GitHub) */
 .bar{flex-wrap:wrap;column-gap:8px;min-height:56px}
 .pn{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(4vw,18px));padding:0 max(4vw,18px) 8px;-webkit-overflow-scrolling:touch}
 .pn::-webkit-scrollbar{display:none}
+@media(min-width:1200px){.pn{gap:1px;margin-inline:0;padding-inline:0}.pn a{font-size:clamp(9.6px,.72vw,11px);letter-spacing:0}}
 .stage{margin-top:0;padding-top:0}
 html{scroll-padding-top:112px}
 @media(max-width:900px){
@@ -216,7 +217,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">19</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">20</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -231,7 +232,7 @@ html{scroll-padding-top:112px}
   <div class="wrap">
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. Download, double-click, done.</p></div>
-    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">19</span> plugins (about 110 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">19</span> (Installer)</span></a></div>
+    <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">20</span> plugins (about 110 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">20</span> (Installer)</span></a></div>
     <div class="howto"><button class="hv" type="button" data-yt="5igZjJ4mktI" aria-label="Play How to video"><img src="media/How-to-Install.jpg" alt="How to install" loading="lazy"><span></span></button><div><b>How to</b><p>31 seconds: install all plugins with one installer, or one plugin at a time. Every plugin comes as VST3, AU, CLAP and Standalone app.</p></div></div>
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
@@ -296,6 +297,10 @@ document.addEventListener("click",function(e){var b=e.target.closest(".hv");if(!
      sub:'Play freely, keep the good ones. KEEPER listens to another track, turns every sound into a slice and puts your favourites on 16 pads.',
      feat:['The tape runs while you play and pauses in silence. It holds the last two minutes of sound, from any track through the sidechain input','New in 1.1: Grid cuts vocals, chord progressions and whole songs by bars and beats. It follows your DAW, or finds the tempo of a file by itself','New in 1.1: Random throws slices from the tape on the pads. Keep the good ones and throw again','Every sound becomes a slice: chords, drums, anything. Sensitivity sets how easily a new one starts, or mark your own','KEEP puts the last sound on the next free pad: button, sustain pedal or MIDI note, so your hands stay on the keys','KEEP ALL fills the pads in the order you played. Drag all pads at once into a Drum Rack, one WAV per pad, brought up to full level with Normalize','16 pads from C1 at the bottom left, like in Ableton and Bitwig, with the standard MIDI drum names','One envelope for all pads or an own one per pad, plus start, end, pitch and level. Every pad has its own colour','Choke groups for hi-hats, and Keys plays one pad over the whole keyboard','No sidechain at hand? Drop an audio file on the tape, up to 10 minutes','Small keyboard? Keyboard Range puts pad 1 on any key, Learn sets it with one press'],
      meta:['VST3','AU','CLAP','Instrument']},
+    {kind:'Four-way sound merger', repo:'Fourge', name:'FOURGE', ver:'1.0.0', c:'#4fb8ee', img:'fourge', wide:true, isNew:true,
+     sub:'Four sources, forged into one sound. FOURGE takes up to four tracks and blends them on a pad, by hand or with an orbit that circles like a planet.',
+     feat:['FOURGE SEND brings your tracks in: one small plugin per track, each takes the next free cell. Or use the sidechain inputs your DAW offers','ORBIT: the mix point circles around a sun and moves from sound to sound. Circle, ellipse, comet or figure 8','Locked to the song from 1/4 to 16 bars, so every export sounds the same. Or free speed','Orbit off: a normal XY pad for your hand, ready for automation','Every cell shows its sound live and has pan, drive, filter, filter LFO and its own sends','Dub Delay, reverb, clipper and limiter at the end'],
+     meta:['VST3','AU','CLAP','Audio effect']},
     {kind:'Reverb and multi-effect', repo:'DriftStation', name:'Drift Station', ver:'1.5.2', c:'#4fd1e0', img:'drift-station',
      sub:'Drifting memory processor. Records what you feed it and keeps recombining it into evolving drones.',
      feat:['2 Delays, 4 Delays, Giant Reverb and Granular, each in 3 sizes','Pitch stays steady, made for soloing over a recorded drone','Tempo fader like an SL-1200: varispeed with tape pitch, 8 %, 16 % or TAPE range, plus Transpose and feedback up to 1.25','Slow left-right sway like the hardware, resizable window'],
