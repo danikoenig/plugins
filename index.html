@@ -217,7 +217,7 @@ html{scroll-padding-top:112px}
       <div class="left">
         <p class="kick"><i></i>Free plugins for macOS<span class="fm">&nbsp;&middot; VST3 &middot; AU &middot; CLAP</span></p>
         <ul class="idx" id="idx" aria-label="Plugins"></ul>
-        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">20</span> (Installer)</span></a> <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a><span class="dlt" hidden></span></p>
+        <p class="allreel"><a class="btn small" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download all <span class="cnt11">20</span> (Installer)</span></a> <!-- REEL20 <a class="btn small" href="https://www.youtube.com/shorts/Jwr_unwzSFc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Watch the reel</span></a> --><span class="dlt" hidden></span></p>
       </div>
       <div class="right">
         <div class="viz" id="viz"><div class="tilt" id="tilt"></div><div class="ref"></div></div>
@@ -233,7 +233,7 @@ html{scroll-padding-top:112px}
   <section class="line" id="install">
     <div class="lhead"><h2><span class="dot" style="--c:var(--gr)"></span>Install</h2><p>No Terminal needed. Download, double-click, done.</p></div>
     <div class="allbox"><div><b>Want everything?</b><span>One installer for all <span class="cnt11">20</span> plugins (about 130 MB). Click Customize to untick the ones you do not need. Prefer files? <a href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-macOS.zip">ZIP with all installers, uninstallers and manuals</a>.</span><span class="dlt" hidden></span></div><a class="btn" href="https://github.com/danikoenig/plugins/releases/latest/download/Dani-Koenig-All-Plugins-Installer.pkg"><span>Download all <span class="cnt11">20</span> (Installer)</span></a></div>
-    <div class="howto"><button class="hv" type="button" data-yt="5igZjJ4mktI" aria-label="Play How to video"><img src="media/How-to-Install.jpg" alt="How to install" loading="lazy"><span></span></button><div><b>How to</b><p>31 seconds: install all plugins with one installer, or one plugin at a time. Every plugin comes as VST3, AU, CLAP and Standalone app.</p></div></div>
+    <!-- HOWTO <div class="howto"><button class="hv" type="button" data-yt="5igZjJ4mktI" aria-label="Play How to video"><img src="media/How-to-Install.jpg" alt="How to install" loading="lazy"><span></span></button><div><b>How to</b><p>31 seconds: install all plugins with one installer, or one plugin at a time. Every plugin comes as VST3, AU, CLAP and Standalone app.</p></div></div> -->
     <ol class="steps">
       <li><b>Download the installer</b><p>Click Download on the plugin you want. You get a file like <code>OneShooter-Installer.pkg</code>.</p></li>
       <li><b>Double-click it</b><p>The installers are signed and notarized by Apple, so they open without a warning. If macOS asks whether you want to open it, click Open.</p></li>
@@ -268,7 +268,7 @@ document.addEventListener("click",function(e){var b=e.target.closest(".hv");if(!
     {kind:'Polyphonic synth', repo:'TheOne', name:'The One', ver:'3.2.1', c:'#ff8a3d', img:'the-one', wide:true, wide:true,
      sub:'16-voice polyphonic synth, inspired by the Moog One. Big wide panel, every control on the surface, no menus.',
      feat:['3 oscillators with wave angle, pulse, hard sync and FM, plus sub oscillator, ring mod and noise','State variable and ladder filter, in series or parallel, 3 envelopes and 4 LFOs with tempo sync','Chords on every key: 18 types or your own, with inversion, voicing and bass note. Unison, glide, hold','16-step sequencer: pitch, octave, slide and accent per step, random variations, mute/skip, random order','3 effect slots: delays, Dub Delay, chorus, flanger, phaser, bit crusher, resonator','83 factory presets: pads, basses, leads, keys, brass, plucks, chords, sequences, FX','Analog engine: per-voice drift, mixer drive, saturated ladder filter, 2x oversampling','Section zoom for small screens: one click and a section fills the window, fully playable'],
-     meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:'pqU51WyOIRo'},
+     meta:['VST3','AU','CLAP','Standalone','Instrument'], reel:''},
     {kind:'Drone synth', repo:'siren', file:'Siren', name:'Siren', ver:'1.3.2', c:'#ffab4a', img:'siren',
      sub:'Drone generator. Play one note and 21 oscillators swell in slowly, from seconds to minutes. Inspired by the Eurorack module of the same name.',
      feat:['3 bundles (low, mid, high) with their own filter, fine detune and FM between bundles','Just Intonation chord sets from octaves to minor 9, morphed with one knob','One LFO per bundle, steered with an XY pad: cutoff, resonance, level or pitch','Long reverb, stereo widening with slow drift, limiter with auto gain'],
@@ -317,7 +317,7 @@ document.addEventListener("click",function(e){var b=e.target.closest(".hv");if(!
      sub:'Gain staging at the start of a channel. One big knob and a meter that shows where you are against your target level.',
      feat:['Gain knob +/-35 dB, two meters with RMS or True Peak (right click), scale relative to your target','CALIBRATE listens for 5 seconds and sets the gain to your target level, for example -18 dBFS','Mono, Low Cut and High Cut, DC filter switchable',
        'DUCK: pumping like a kick sidechain, synced to the host tempo (1/8 to 1/1) or triggered by a sidechain input, with curves, slope and a band split. A second ring on the knob shows the reduction','Four themes: Init, Light Gray, Dark and Colorblind'],
-     meta:['VST3','AU','CLAP','Standalone','Utility'], reel:'jeHFKTrA0Eo'},
+     meta:['VST3','AU','CLAP','Standalone','Utility'], reel:''},
     {kind:'Dub delay', repo:'DubDelay', name:'Dub Delay', file:'DubDelay', ver:'1.1.2', c:'#4f8cff', img:'dub-delay',
      sub:'A dub delay with ping pong, saturation and a slowly moving band pass filter. My Ableton rack as one plugin.',
      feat:['Ping pong delay with feedback up to 200 %, host sync or free time, Repitch, Fade or Jump when the time changes','Five saturator types and a band pass filter that an LFO moves slowly, so the echoes breathe','Fixed Low Cut and a limiter at 0 dBFS keep the tail clean and under control','Four themes: Init, Light Gray, Dark and Colorblind'],
