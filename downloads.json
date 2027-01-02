@@ -1,105 +1,110 @@
 {
-  "Chop": 77,
-  "Chopper": 22,
-  "Chorder": 12,
-  "DriftStation": 229,
-  "DubDelay": 115,
-  "Filterbank": 110,
-  "Gain": 134,
-  "Grinder": 125,
-  "Keeper": 3,
-  "Knack": 104,
-  "OneShooter": 107,
-  "Phased": 51,
-  "QuadShooter": 121,
-  "Remember": 116,
-  "Repetitor": 120,
-  "Scrape": 101,
-  "Surge": 95,
-  "TheOne": 172,
-  "_zip": 71,
-  "siren": 156,
-  "_total": 2041,
+  "Chop": 82,
+  "Chopper": 26,
+  "Chorder": 16,
+  "DriftStation": 234,
+  "DubDelay": 120,
+  "Filterbank": 115,
+  "Fourge": 5,
+  "Gain": 139,
+  "Grinder": 129,
+  "Keeper": 7,
+  "Knack": 109,
+  "OneShooter": 111,
+  "Phased": 56,
+  "QuadShooter": 126,
+  "Remember": 120,
+  "Repetitor": 125,
+  "Scrape": 105,
+  "Surge": 99,
+  "TheOne": 177,
+  "_zip": 74,
+  "siren": 160,
+  "_total": 2135,
   "_state": {
     "Chop": {
       "carry": 74,
-      "last": 3
+      "last": 8
     },
     "Chopper": {
       "carry": 19,
-      "last": 3
+      "last": 7
     },
     "Chorder": {
       "carry": 0,
-      "last": 12
+      "last": 16
     },
     "DriftStation": {
       "carry": 166,
-      "last": 63
+      "last": 68
     },
     "DubDelay": {
       "carry": 73,
-      "last": 42
+      "last": 47
     },
     "Filterbank": {
       "carry": 75,
-      "last": 35
+      "last": 40
+    },
+    "Fourge": {
+      "carry": 0,
+      "last": 5
     },
     "Gain": {
       "carry": 125,
-      "last": 9
+      "last": 14
     },
     "Grinder": {
       "carry": 61,
-      "last": 64
+      "last": 68
     },
     "Keeper": {
       "carry": 0,
-      "last": 3
+      "last": 7
     },
     "Knack": {
       "carry": 67,
-      "last": 37
+      "last": 42
     },
     "OneShooter": {
       "carry": 23,
-      "last": 84
+      "last": 88
     },
     "Phased": {
       "carry": 11,
-      "last": 40
+      "last": 45
     },
     "QuadShooter": {
       "carry": 63,
-      "last": 58
+      "last": 63
     },
     "Remember": {
-      "carry": 79,
-      "last": 37
+      "carry": 116,
+      "last": 4
     },
     "Repetitor": {
       "carry": 117,
-      "last": 3
+      "last": 8
     },
     "Scrape": {
-      "carry": 20,
-      "last": 81
+      "carry": 101,
+      "last": 4
     },
     "Surge": {
       "carry": 6,
-      "last": 89
+      "last": 93
     },
     "TheOne": {
       "carry": 11,
-      "last": 161
+      "last": 166
     },
     "_zip": {
       "carry": 69,
-      "last": 2
+      "last": 5
     },
     "siren": {
       "carry": 45,
-      "last": 111
+      "last": 115
     }
   }
 }
